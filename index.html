@@ -16,6 +16,12 @@
   button { background: #2b2f35; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #363b43; }
   .note { font-size: 12px; opacity: .6; padding: 0 14px 10px; background: #15171a; }
+  .gallery { padding: 16px 18px 28px; }
+  .gallery h2 { font-size: 16px; margin: 8px 0 4px; }
+  .gallery p { font-size: 13px; opacity: .7; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  figure { margin: 0; } figure img { width: 100%; border-radius: 6px; display: block; }
+  figcaption { font-size: 12px; opacity: .7; padding-top: 4px; }
 </style>
 </head>
 <body>
@@ -37,6 +43,28 @@
     <div class="note">Drag to orbit, scroll to zoom. Model: GLB exported from the live Blender file (2026-12-06).</div>
   </div>
 </main>
+
+<section class="gallery">
+  <h2>Time of day</h2>
+  <p>Front (south) and rear (north) views. Warm fixture lights are on for golden hour, dusk and night.</p>
+  <div class="grid">
+    <figure><img src="images/morning_front.jpg" alt="Morning, front"><figcaption>Morning, front</figcaption></figure>
+    <figure><img src="images/noon_front.jpg" alt="Noon, front"><figcaption>Noon, front</figcaption></figure>
+    <figure><img src="images/golden_front.jpg" alt="Golden hour, front"><figcaption>Golden hour, front</figcaption></figure>
+    <figure><img src="images/dusk_front.jpg" alt="Dusk, front"><figcaption>Dusk, front</figcaption></figure>
+    <figure><img src="images/night_front.jpg" alt="Night, front"><figcaption>Night, front</figcaption></figure>
+    <figure><img src="images/morning_rear.jpg" alt="Morning, rear"><figcaption>Morning, rear</figcaption></figure>
+    <figure><img src="images/noon_rear.jpg" alt="Noon, rear"><figcaption>Noon, rear</figcaption></figure>
+    <figure><img src="images/golden_rear.jpg" alt="Golden hour, rear"><figcaption>Golden hour, rear</figcaption></figure>
+    <figure><img src="images/dusk_rear.jpg" alt="Dusk, rear"><figcaption>Dusk, rear</figcaption></figure>
+    <figure><img src="images/night_rear.jpg" alt="Night, rear"><figcaption>Night, rear</figcaption></figure>
+  </div>
+</section>
+<section class="gallery">
+  <h2>Walk-through</h2>
+  <video src="walkthrough.mp4" controls muted playsinline loop style="width:100%;max-width:960px;border-radius:6px"></video>
+</section>
+
 <script>
   const mv = document.getElementById('mv');
   document.querySelectorAll('button[data-orbit]').forEach(b => b.addEventListener('click', () => {
