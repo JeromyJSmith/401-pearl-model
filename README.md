@@ -10,4 +10,4 @@ GitHub Pages: push this folder to a repo, then Settings > Pages > Deploy from br
 
 ## Model source (2026-12-06)
 
-`401-pearl-pascal.glb` is the GLB exported by the Pascal editor itself (project pearl401-wraparound-preview, Draco-compressed with gltf-transform). The page loads this file. `401-pearl.glb` is the earlier Blender-derived approximation and is no longer shown.
+`401-pearl-pascal.glb` is the GLB exported by the Pascal editor itself (project pearl401-wraparound-preview, scene v263, export `pascal-live-5d6e1c2752f94c1297850a8af63a17d4.glb`), Draco-compressed with `gltf-pipeline -d --keepUnusedElements` so no node, material, texture or extension (including EXT_materials_bump) is dropped. Re-export after each new scene revision. The page loads this file. `401-pearl.glb` is the earlier Blender-derived approximation and is no longer shown.

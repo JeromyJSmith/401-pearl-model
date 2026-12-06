@@ -28,7 +28,7 @@
 <div id="view"></div>
 <div id="title" class="card">
   <h1>401 Pearl</h1>
-  <p>Design model exported from the Pascal editor (2026-12-06). Placeholder dimensions and finishes. Not for permit or construction.</p>
+  <p>Design model exported from the Pascal editor (scene v263, 2026-12-06). Placeholder dimensions and finishes. Not for permit or construction.</p>
 </div>
 <div id="load" class="card">Loading model…</div>
 <div id="bar" class="card">
@@ -39,17 +39,35 @@
   <button data-view="top">Top</button>
 </div>
 
+<script>
+  // If the viewer has not started (no WebGL, or the three.js modules did not load), say so.
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('load');
+    if (el && !window.__viewerStarted) el.textContent = 'Viewer failed to start: ' + (e.message || 'script error');
+  });
+  setTimeout(function () {
+    var el = document.getElementById('load');
+    if (el && !window.__viewerStarted) el.textContent = 'Viewer failed to start. Check the connection and reload.';
+  }, 20000);
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-const MODEL = '401-pearl-pascal.glb?v=20261206a';
+const MODEL = '401-pearl-pascal.glb?v=263-244893ae';
 const GROUND = 0x969aa0;
 
 const host = document.getElementById('view');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  document.getElementById('load').textContent = 'This browser cannot show 3D (WebGL is not available).';
+  throw err;
+}
+window.__viewerStarted = true;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -59,16 +77,16 @@ host.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(GROUND);
-scene.fog = new THREE.Fog(GROUND, 120, 420);
-// Same sun as the Pascal editor at 11:50 AM (colour fffaef, soft shadows), with a daylight sky:
-// cool light from above on the roofs, warm bounce from the ground on the walls.
+scene.fog = new THREE.Fog(GROUND, 300, 900);
+// Sun colour (fffaef) and direction read from the editor's live directional light at 11:50 AM.
+// Intensity, sky and exposure are matched by eye to the editor preview: cool light from above
+// on the roofs, warm bounce from the ground on the walls.
 const sun = new THREE.DirectionalLight(0xfffaef, 2.7);
 const SUN_DIR = new THREE.Vector3(-40.91, 87.6, 161.49).normalize();
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
 sun.shadow.bias = -0.0002;
 sun.shadow.normalBias = 0.035;
-sun.shadow.radius = 3;
 scene.add(sun, sun.target);
 
 {
