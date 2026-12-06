@@ -4,72 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>401 Pearl: 3D model</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
-  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #1d1f22; color: #eee; }
-  header { padding: 12px 18px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-  header h1 { font-size: 18px; margin: 0; }
-  header p { margin: 0; opacity: .7; font-size: 13px; }
-  main { display: grid; grid-template-rows: 1fr auto; height: calc(100% - 52px); }
-  model-viewer { width: 100%; height: 100%; background: radial-gradient(#3a3e44, #15171a); }
-  .bar { display: flex; gap: 8px; padding: 10px 14px; flex-wrap: wrap; background: #15171a; }
-  button { background: #2b2f35; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
-  button:hover { background: #363b43; }
-  .note { font-size: 12px; opacity: .6; padding: 0 14px 10px; background: #15171a; }
-  .gallery { padding: 16px 18px 28px; }
-  .gallery h2 { font-size: 16px; margin: 8px 0 4px; }
-  .gallery p { font-size: 13px; opacity: .7; margin: 0 0 10px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-  figure { margin: 0; } figure img { width: 100%; border-radius: 6px; display: block; }
-  figcaption { font-size: 12px; opacity: .7; padding-top: 4px; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; background: #969aa0; color: #f2f2f2; }
+  #view { position: fixed; inset: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  .card { position: fixed; background: rgba(24,24,26,.88); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  #title { top: 14px; left: 14px; padding: 10px 14px; max-width: min(520px, calc(100% - 28px)); }
+  #title h1 { font-size: 15px; margin: 0 0 2px; }
+  #title p { font-size: 12px; margin: 0; opacity: .7; }
+  #bar { bottom: 14px; left: 50%; transform: translateX(-50%); padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 28px); }
+  button { background: #2e2e33; color: #f2f2f2; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #43434a; }
+  #load { top: 50%; left: 50%; transform: translate(-50%,-50%); padding: 14px 18px; font-size: 14px; }
 </style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
-<header>
+<div id="view"></div>
+<div id="title" class="card">
   <h1>401 Pearl</h1>
-  <p>Design model, placeholder dimensions and finishes. Not for permit or construction.</p>
-</header>
-<main>
-  <model-viewer id="mv" src="401-pearl.glb" alt="401 Pearl 3D model" camera-controls touch-action="pan-y"
-    shadow-intensity="0.8" exposure="1" environment-image="neutral" tone-mapping="neutral"
-    camera-orbit="-35deg 70deg 28m" min-camera-orbit="auto auto 2m" max-camera-orbit="auto auto 80m"></model-viewer>
-  <div>
-    <div class="bar">
-      <button data-orbit="-35deg 70deg 28m" data-target="0m 1.5m 0m">Overview</button>
-      <button data-orbit="20deg 80deg 22m" data-target="-4m 1.5m 2m">Rear (north)</button>
-      <button data-orbit="-120deg 75deg 22m" data-target="0m 1.5m 0m">Front (south)</button>
-      <button data-orbit="-90deg 80deg 30m" data-target="0m 1.5m 4m">Rear row and ADU</button>
-    </div>
-    <div class="note">Drag to orbit, scroll to zoom. Model: GLB exported from the live Blender file (2026-12-06).</div>
-  </div>
-</main>
+  <p>Design model exported from the Pascal editor (2026-12-06). Placeholder dimensions and finishes. Not for permit or construction.</p>
+</div>
+<div id="load" class="card">Loading model…</div>
+<div id="bar" class="card">
+  <button data-view="overview">Overview</button>
+  <button data-view="front">Front (south)</button>
+  <button data-view="balconies">Balconies</button>
+  <button data-view="rear">ADU, garage and carport</button>
+  <button data-view="top">Top</button>
+</div>
 
-<section class="gallery">
-  <h2>Time of day</h2>
-  <p>Front (south) and rear (north) views. Warm fixture lights are on for golden hour, dusk and night.</p>
-  <div class="grid">
-    <figure><img src="images/morning_front.jpg" alt="Morning, front"><figcaption>Morning, front</figcaption></figure>
-    <figure><img src="images/noon_front.jpg" alt="Noon, front"><figcaption>Noon, front</figcaption></figure>
-    <figure><img src="images/golden_front.jpg" alt="Golden hour, front"><figcaption>Golden hour, front</figcaption></figure>
-    <figure><img src="images/dusk_front.jpg" alt="Dusk, front"><figcaption>Dusk, front</figcaption></figure>
-    <figure><img src="images/night_front.jpg" alt="Night, front"><figcaption>Night, front</figcaption></figure>
-    <figure><img src="images/morning_rear.jpg" alt="Morning, rear"><figcaption>Morning, rear</figcaption></figure>
-    <figure><img src="images/noon_rear.jpg" alt="Noon, rear"><figcaption>Noon, rear</figcaption></figure>
-    <figure><img src="images/golden_rear.jpg" alt="Golden hour, rear"><figcaption>Golden hour, rear</figcaption></figure>
-    <figure><img src="images/dusk_rear.jpg" alt="Dusk, rear"><figcaption>Dusk, rear</figcaption></figure>
-    <figure><img src="images/night_rear.jpg" alt="Night, rear"><figcaption>Night, rear</figcaption></figure>
-  </div>
-</section>
-<section class="gallery">
-  <h2>Walk-through</h2>
-  <video src="walkthrough.mp4" controls muted playsinline loop style="width:100%;max-width:960px;border-radius:6px"></video>
-</section>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-<script>
-  const mv = document.getElementById('mv');
-  document.querySelectorAll('button[data-orbit]').forEach(b => b.addEventListener('click', () => {
-    mv.cameraOrbit = b.dataset.orbit; mv.cameraTarget = b.dataset.target; mv.jumpCameraToGoal();
-  }));
+const MODEL = '401-pearl-pascal.glb?v=20261206a';
+const GROUND = 0x969aa0;
+
+const host = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.28;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(GROUND);
+scene.fog = new THREE.Fog(GROUND, 120, 420);
+// Same sun as the Pascal editor at 11:50 AM (colour fffaef, soft shadows), with a daylight sky:
+// cool light from above on the roofs, warm bounce from the ground on the walls.
+const sun = new THREE.DirectionalLight(0xfffaef, 2.7);
+const SUN_DIR = new THREE.Vector3(-40.91, 87.6, 161.49).normalize();
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0002;
+sun.shadow.normalBias = 0.035;
+sun.shadow.radius = 3;
+scene.add(sun, sun.target);
+
+{
+  const sky = new THREE.Scene();
+  sky.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: {
+      top: { value: new THREE.Color().setRGB(0.7, 0.88, 1.2) },
+      hor: { value: new THREE.Color().setRGB(1.15, 1.14, 1.1) },
+      gnd: { value: new THREE.Color().setRGB(0.92, 0.74, 0.5) },
+      sunDir: { value: SUN_DIR },
+      sunCol: { value: new THREE.Color().setRGB(1.5, 1.3, 1.0) }
+    },
+    vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 d; uniform vec3 top; uniform vec3 hor; uniform vec3 gnd; uniform vec3 sunDir; uniform vec3 sunCol; void main(){ vec3 n = normalize(d); float h = n.y; vec3 c = h > 0.0 ? mix(hor, top, pow(h, 0.45)) : mix(hor, gnd, pow(-h, 0.35)); c += sunCol * pow(max(dot(n, sunDir), 0.0), 24.0); gl_FragColor = vec4(c, 1.0); }'
+  })));
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(sky, 0).texture;
+  scene.environmentIntensity = 0.75;
+  pmrem.dispose();
+}
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000),
+  new THREE.MeshStandardMaterial({ color: 0x858380, roughness: 1, metalness: 0 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.03;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1500);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 1.5;
+controls.maxDistance = 220;
+
+const VIEWS = {};
+function setViews(box) {
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z);
+  const mid = new THREE.Vector3(c.x, s.y * 0.35, c.z);
+  VIEWS.overview  = [new THREE.Vector3(c.x + 27, 22, c.z + 37), new THREE.Vector3(c.x, 2.5, c.z)];
+  VIEWS.front     = [new THREE.Vector3(c.x + 2, 5.5, box.max.z + 22), new THREE.Vector3(c.x, 3, box.max.z - 6)];
+  VIEWS.balconies = [new THREE.Vector3(c.x + 9, 9, box.max.z + 11), new THREE.Vector3(c.x - 0.5, 4, box.max.z - 9)];
+  VIEWS.rear      = [new THREE.Vector3(c.x + 14, 11, box.min.z - 20), new THREE.Vector3(c.x, 1.5, box.min.z + 5)];
+  VIEWS.top       = [new THREE.Vector3(c.x, r * 2.3, c.z + 0.01), new THREE.Vector3(c.x, 0, c.z)];
+}
+function go(name) {
+  const v = VIEWS[name]; if (!v) return;
+  camera.position.copy(v[0]); controls.target.copy(v[1]); controls.update();
+}
+document.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+const loadEl = document.getElementById('load');
+loader.load(MODEL, (gltf) => {
+  const root = gltf.scene;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const clear = mats.some(m => m && (m.transparent || m.transmission > 0 || m.opacity < 1));
+    o.castShadow = !clear;
+    o.receiveShadow = true;
+  });
+  scene.add(root);
+  // Frame the buildings, not the whole street: union of building nodes that are house-sized.
+  const box = new THREE.Box3();
+  root.traverse(o => {
+    if (!o.userData || o.userData.kind !== 'building') return;
+    const b = new THREE.Box3().setFromObject(o);
+    if (b.max.x - b.min.x < 40 && b.max.z - b.min.z < 40) box.union(b);
+  });
+  if (box.isEmpty()) box.setFromObject(root);
+  box.min.y = 0;
+  const c = box.getCenter(new THREE.Vector3());
+  const r = 34;
+  sun.target.position.copy(c);
+  sun.position.copy(c).addScaledVector(SUN_DIR, 120);
+  const sc = sun.shadow.camera;
+  sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 40; sc.far = 220;
+  sc.updateProjectionMatrix();
+  setViews(box);
+  go('overview');
+  loadEl.remove();
+  window.__viewer = { THREE, scene, camera, controls, renderer, root, box, sun, go };
+}, (e) => {
+  if (e.total) loadEl.textContent = 'Loading model… ' + Math.round(100 * e.loaded / e.total) + '%';
+}, (err) => { loadEl.textContent = 'Model failed to load: ' + (err && err.message || err); });
+
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 </script>
 </body>
 </html>
